@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal | ProblemPulse - Layyah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="app-page">
+<header class="app-topbar"><div class="app-topbar-inner"><a class="app-brand" href="/">ProblemPulse - Layyah</a><nav class="app-links"><a href="/">Home</a><a href="/dashboard.html">My Dashboard</a><button type="button" id="logoutBtn">Log Out</button></nav></div></header>
+<main class="app-shell">
+<h1 class="app-title">Admin Portal</h1>
+<p class="app-subtitle">All member reports appear here. Accept, decline, mark In Progress or Solved, return to Pending, or delete a report. The member will see the new status on their dashboard.</p>
+<div id="adminMessage" class="app-message" role="alert"></div>
+<section id="statsGrid" class="stats-grid" aria-label="Report counts"></section>
+<section class="admin-tools" aria-label="Report filter">
+<input id="searchInput" type="search" placeholder="Search by Report ID, name, phone, area, or problem">
+<select id="statusFilter" aria-label="Status filter">
+<option value="all">All Statuses</option><option value="pending">Pending</option><option value="accepted">Accepted</option><option value="in-progress">In Progress</option><option value="solved">Solved</option><option value="rejected">Rejected / Declined</option>
+</select>
+<button class="app-button" id="filterBtn" type="button">Search / Filter</button>
+</section>
+<section id="adminReportList" class="report-list" aria-live="polite"></section>
+</main>
+<script src="/js/api.js"></script><script src="/js/admin.js"></script>
+</body></html>
