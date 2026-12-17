@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | ProblemPulse - Layyah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="app-page">
+<header class="app-topbar"><div class="app-topbar-inner"><a class="app-brand" href="/">ProblemPulse - Layyah</a><nav class="app-links"><a href="/">Home</a><a href="/signup.html">Sign Up</a></nav></div></header>
+<main class="app-shell"><section class="app-card auth-wrap">
+<h1 class="app-title">Log In</h1>
+<p class="app-subtitle">Log in to submit a report and view its status. The admin also uses this page.</p>
+<div id="authMessage" class="app-message" role="alert"></div>
+<form id="authForm" class="app-form" data-mode="login">
+<label>Email <input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
+<label>Password <input type="password" name="password" autocomplete="current-password" required placeholder="Your password"></label>
+<button class="app-button" type="submit">Log In</button>
+</form>
+<p class="app-small">Do not have an account? <a href="/signup.html">Create an account</a>.</p>
+</section></main>
+<script src="/js/api.js"></script><script src="/js/auth.js"></script>
+</body></html>
