@@ -44,11 +44,11 @@
       nav.appendChild(item);
     }
     if (!currentUser) {
-      item.innerHTML = '<span class="auth-nav"><a href="/login.html?next=%2F%23report">Log In</a><a href="/signup.html?next=%2F%23report">Sign Up</a></span>';
+      item.innerHTML = '<span class="auth-nav"><a href="login.html?next=index.html%23report">Log In</a><a href="signup.html?next=index.html%23report">Sign Up</a></span>';
       return;
     }
-    const adminLink = currentUser.role === 'admin' ? '<a href="/admin.html">Admin Portal</a>' : '';
-    item.innerHTML = '<span class="auth-nav"><a href="/dashboard.html">My Dashboard</a>' + adminLink +
+    const adminLink = currentUser.role === 'admin' ? '<a href="admin.html">Admin Portal</a>' : '';
+    item.innerHTML = '<span class="auth-nav"><a href="dashboard.html">My Dashboard</a>' + adminLink +
       '<button type="button" class="nav-logout" id="navLogoutBtn">Log Out</button></span>';
     const logout = document.getElementById('navLogoutBtn');
     if (logout) logout.addEventListener('click', logoutUser);
@@ -58,15 +58,15 @@
     document.querySelectorAll('[data-auth-actions]').forEach(function (box) {
       if (!currentUser) {
         const hero = box.dataset.authActions === 'hero';
-        box.innerHTML = '<a href="/signup.html?next=%2F%23report" class="btn ' + (hero ? 'btn-white' : '') + '">Sign Up to Report</a>' +
-          '<a href="/login.html?next=%2F%23report" class="btn ' + (hero ? 'btn-outline' : 'btn-light') + '">Log In</a>' +
+        box.innerHTML = '<a href="signup.html?next=index.html%23report" class="btn ' + (hero ? 'btn-white' : '') + '">Sign Up to Report</a>' +
+          '<a href="login.html?next=index.html%23report" class="btn ' + (hero ? 'btn-outline' : 'btn-light') + '">Log In</a>' +
           (hero ? '<a href="#dashboard" class="btn btn-outline">View Dashboard</a>' : '');
         return;
       }
       const hero = box.dataset.authActions === 'hero';
-      const adminLink = currentUser.role === 'admin' ? '<a href="/admin.html" class="btn ' + (hero ? 'btn-outline' : 'btn-light') + '">Admin Portal</a>' : '';
-      box.innerHTML = '<a href="/#report" class="btn ' + (hero ? 'btn-white' : '') + '">Submit a Report</a>' +
-        '<a href="/dashboard.html" class="btn ' + (hero ? 'btn-outline' : 'btn-light') + '">My Dashboard</a>' + adminLink +
+      const adminLink = currentUser.role === 'admin' ? '<a href="admin.html" class="btn ' + (hero ? 'btn-outline' : 'btn-light') + '">Admin Portal</a>' : '';
+      box.innerHTML = '<a href="index.html#report" class="btn ' + (hero ? 'btn-white' : '') + '">Submit a Report</a>' +
+        '<a href="dashboard.html" class="btn ' + (hero ? 'btn-outline' : 'btn-light') + '">My Dashboard</a>' + adminLink +
         '<button type="button" class="btn ' + (hero ? 'btn-outline' : 'btn-light') + '" data-home-logout>Log Out</button>';
       const button = box.querySelector('[data-home-logout]');
       if (button) button.addEventListener('click', logoutUser);
@@ -124,7 +124,7 @@
     if (!currentUser) await loadUser();
     if (!currentUser) {
       toast('Please log in before submitting a report.');
-      window.location.href = '/login.html?next=' + encodeURIComponent('/#report');
+      window.location.href = '/login.html?next=' + encodeURIComponent('index.html#report');
       return;
     }
 
@@ -181,7 +181,7 @@
       if (status) status.textContent = '';
     } catch (error) {
       if (error.status === 401) {
-        window.location.href = '/login.html?next=' + encodeURIComponent('/#report');
+        window.location.href = '/login.html?next=' + encodeURIComponent('index.html#report');
         return;
       }
       toast(error.message);
